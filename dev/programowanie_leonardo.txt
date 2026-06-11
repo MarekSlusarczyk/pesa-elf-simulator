@@ -1,0 +1,6 @@
+Zadajnik jazdy:
+Dźwignia w przód - zadanie prędkości - 2 razy naciśnięcie "+"
+Puszczenie dźwigni (pozycja z "przód" na "0") - utrzymanie prędkości
+Dźwignia w dół - zadanie hamowania
+Puszczenie dźwigni (pozycja z "tył" na "0") - utrzymanie siły hamowania
+Dwa razy szybko w dół - hamowanie pełne (zaprogramowanie krótkiego odstępu czasu i zapis w zmiennej, wtedy pozycja max w górę umożliwi powrót do stanu początkowego, czyli jak puścimy na 0 i damy dźwignię w przód to zostanie zadana prędkość)

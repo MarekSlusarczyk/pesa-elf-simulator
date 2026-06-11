@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pesa Elf Speedometer</title>
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            .speedo-wrap {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                background: #0a1a3a;
+                width: 100vw;
+                height: 100vh;
+                margin: 0 auto;
+                font-family: Arial, sans-serif;
+            }
+
+            .speedo-brand {
+                display: flex;
+                align-items: center;
+                color: #aac4e0;
+                font-size: 10px;
+                letter-spacing: 1px;
+                margin-bottom: 30px;
+                text-align: center;
+            }
+
+            .speedo-canvas-wrap {
+                position: relative;
+                width: 280px;
+                height: 230px;
+                transform: scale(1.25);
+            }
+
+            .speedo-canvas-wrap canvas {
+                display: block;
+            }
+
+            .speedo-badge {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 18px;
+                background: #0d1e45;
+                border: 1px solid #2a4a80;
+                color: #7aa8d0;
+                font-size: 11px;
+                padding: 3px 14px;
+                width: 80px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 3px;
+                white-space: nowrap;
+                letter-spacing: 0.5px;
+            }
+
+            .speedo-center {
+                position: absolute;
+                left: 50%;
+                top: 54%;
+                transform: translate(-50%, -50%);
+                background: #e8850a;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 13px;
+                font-weight: bold;
+                z-index: 10;
+                border: 2px solid #c06a00;
+                pointer-events: none;
+            }
+
+            .speedo-controls {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-top: 8px;
+                width: 280px;
+            }
+
+            .speedo-controls input[type=range] {
+                flex: 1;
+                accent-color: #f8a020;
+            }
+
+            .speedo-controls input[type=number] {
+                width: 52px;
+                background: #0d1e45;
+                border: 1px solid #2a4a80;
+                color: #c0d8f0;
+                font-size: 13px;
+                padding: 3px 5px;
+                border-radius: 4px;
+                text-align: center;
+            }
+
+            .speedo-controls button {
+                background: #1a3a6a;
+                border: 1px solid #2a4a80;
+                color: #7aa8d0;
+                font-size: 11px;
+                padding: 4px 8px;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+            .speedo-controls button:hover {
+                background: #254d8a;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="speedo-wrap">
+            <div class="speedo-brand">Pojazdy Szynowe PESA Bydgoszcz SA &nbsp;|&nbsp; <img src="./img/logo.png" alt="" style="max-height: 20px;"></div>
+            <div class="speedo-canvas-wrap">
+                <canvas id="spd" style="width: 280px; height: 230px;"></canvas>
+                <div class="speedo-center" id="spd-val">0</div>
+                <div class="speedo-badge" id="spd-odo">1111337.0 km</div>
+            </div>
+            <div class="speedo-controls" style="visibility: hidden;">
+                <input type="range" id="spd-slider" min="0" max="180" value="0" step="1">
+                <input type="number" id="spd-input" min="0" max="180" value="0" step="1">
+                <span style="color:#7aa8d0;font-size:11px">km/h</span>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const canvas = document.getElementById('spd');
+                const ctx = canvas.getContext('2d');
+
+                const CSS_W = 280, CSS_H = 230;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width  = CSS_W * dpr;
+                canvas.height = CSS_H * dpr;
+                ctx.scale(dpr, dpr);
+                
+                const W = 280, H = 230;
+                const cx = W / 2, cy = 125;
+                const R = 118;
+
+                const minAngle = Math.PI * 0.72;
+                const maxAngle = Math.PI * 2.28;
+                const maxSpeed = 180;
+
+                // Normalizuj kąt do zakresu [0, 2π)
+                function normalizeAngle(a) {
+                    a = a % (Math.PI * 2);
+                    if (a < 0) a += Math.PI * 2;
+                    return a;
+                }
+
+                function speedToAngle(s) {
+                    return minAngle + (s / maxSpeed) * (maxAngle - minAngle);
+                }
+
+                // Konwertuj kąt myszy → prędkość (naprawiony algorytm)
+                function angleToSpeed(angle) {
+                    // Środek łuku
+                    const midAngle = (minAngle + maxAngle) / 2; // ~1.5π (dół tarczy)
+                    // Przesunięcie kąta względem środka łuku
+                    let delta = normalizeAngle(angle - midAngle);
+                    // delta jest teraz w [0, 2π); chcemy [-π, π)
+                    if (delta > Math.PI) delta -= Math.PI * 2;
+                    // Połowa zakresu łuku
+                    const halfRange = (maxAngle - minAngle) / 2; // ~0.78π
+                    // Przytnij do dozwolonego zakresu
+                    delta = Math.max(-halfRange, Math.min(halfRange, delta));
+                    // Mapuj na prędkość
+                    return Math.round(((delta + halfRange) / (2 * halfRange)) * maxSpeed);
+                }
+
+                function drawArc(start, end, color, lw, r) {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, start, end);
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = lw;
+                    ctx.stroke();
+                }
+
+                function drawSpeedometer(speed) {
+                    ctx.clearRect(0, 0, W, H);
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, R + 4, 0, Math.PI * 2);
+                    ctx.strokeStyle = '#1a3a6a';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    drawArc(minAngle, maxAngle, '#0d2050', 22, R - 2);
+                    drawArc(speedToAngle(160), speedToAngle(180), '#cc2222', 22, R - 2);
+
+                    for (let s = 0; s <= 180; s += 10) {
+                        const angle = speedToAngle(s);
+                        const isMajor = s % 20 === 0;
+                        const len = isMajor ? 14 : 8;
+                        const r0 = R - 10, r1 = r0 - len;
+                        const cos = Math.cos(angle), sin = Math.sin(angle);
+                        ctx.beginPath();
+                        ctx.moveTo(cx + cos * r0, cy + sin * r0);
+                        ctx.lineTo(cx + cos * r1, cy + sin * r1);
+                        ctx.strokeStyle = s >= 160 ? '#ff6666' : '#7ab0e0';
+                        ctx.lineWidth = isMajor ? 2 : 1;
+                        ctx.stroke();
+                        if (isMajor) {
+                            const lr = r1 - 10;
+                            ctx.save();
+                            ctx.translate(cx + cos * lr, cy + sin * lr);
+                            ctx.fillStyle = s >= 160 ? '#ff8888' : '#c0d8f0';
+                            ctx.font = 'bold 11px Arial';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(String(s), 0, 0);
+                            ctx.restore();
+                        }
+                    }
+
+                    ctx.fillStyle = '#5599cc';
+                    ctx.font = '9px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('km/h', cx, cy + 44);
+
+                    const needleAngle = speedToAngle(speed);
+                    const nLen = R - 28, nBack = 18;
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate(needleAngle);
+                    ctx.beginPath();
+                    ctx.moveTo(-nBack, 0);
+                    ctx.lineTo(nLen, 0);
+                    ctx.strokeStyle = '#f8a020';
+                    ctx.lineWidth = 2.5;
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+                    ctx.restore();
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+                    ctx.fillStyle = '#0d1e45';
+                    ctx.fill();
+                }
+
+                // ── Publiczne API: window.setSpeed(v) ──────────────────────────────────────
+                let currentSpeed = 0;
+
+                function setSpeed(v) {
+                    v = Math.max(0, Math.min(180, Math.round(Number(v))));
+                    if (isNaN(v)) return;
+                    currentSpeed = v;
+                    document.getElementById('spd-val').textContent = v;
+                    document.getElementById('spd-slider').value = v;
+                    document.getElementById('spd-input').value = v;
+                    drawSpeedometer(v);
+                }
+                window.setSpeed = setSpeed;
+
+                // ── Kontrolki ──────────────────────────────────────────────────────────────
+                document.getElementById('spd-slider').addEventListener('input', e => setSpeed(e.target.value));
+                document.getElementById('spd-input').addEventListener('input', e => setSpeed(e.target.value));
+
+                // ── Przeciąganie myszy ─────────────────────────────────────────────────────
+                // let dragging = false;
+                // canvas.addEventListener('mousedown', () => dragging = true);
+                // canvas.addEventListener('mouseup', () => dragging = false);
+                // canvas.addEventListener('mouseleave', () => dragging = false);
+                // canvas.addEventListener('mousemove', e => {
+                //     if (!dragging) return;
+                //     const rect = canvas.getBoundingClientRect();
+                //     const angle = Math.atan2(e.clientY - rect.top - cy, e.clientX - rect.left - cx);
+                //     setSpeed(angleToSpeed(angle));
+                // });
+
+                setSpeed(100); 
+            })();
+        </script>
+
+        <!-- <script src="./PesaElf.js"></script> -->
+        <!-- <script src="./script.js"></script> -->
+    </body>
+</html>

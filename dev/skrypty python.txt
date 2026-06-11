@@ -1,0 +1,5 @@
+Chat w Gemini: SIMRAIL ŚWIATŁA POCIĄGU - opis jak zrobić przełączanie świateł (pc1, pc2 itp)
+
+Serwer HTTP
+Odczyt prędkości i innych danych z ekranu
+Odpalenie przeglądarki na tablecie i telefonie po włączeniu skryptu

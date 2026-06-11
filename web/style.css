@@ -1,0 +1,683 @@
+:root {
+    /* --doorsColor: rgb(189, 170, 0); */
+    /* rgb(189, 170, 0) żółty (odblokowane)*/
+    /* rgb(15, 180, 0); zielony (otwarte)*/
+    /* rgb(199, 31, 31); czerwony (zamknięte)*/
+    --default-light-rgb: 255, 240, 150;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0,'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-size: 48px;
+}
+
+body {
+    background-color: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* padding: 20px; */
+    /* overflow: hidden; */
+}
+
+.dashboard_container {
+    position: relative;
+    /* width: 90%; */
+    width: 95vw;
+    height: 100vh;
+    display: none;
+    /* display: flex; */
+    flex-direction: column;
+    align-items: center;
+}
+
+.pages_wrapper {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    min-height: 200px; /* wcześniej height: 300 px, ale z powodu responsywności zmiana, dodatkowo zakomentowano overflow: hidden w body */
+}
+
+.page {
+    display: none; /* Domyślnie ukryte */
+    width: 100%;
+    height: 100%;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+/* Pierwsza strona widoczna na start */
+.page_ezt {
+    display: flex;
+}
+
+.direction {
+    /* color: rgb(189, 170, 0); */
+    color: #ffe800;
+    font-weight: bold;
+    font-size: clamp(16px, 4vw, 24px);
+    margin-top: 40px;
+    margin-bottom: 20px;
+    /* height: 100px; */
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.direction i {
+    margin-left: 10px;
+    /* transform: rotate(-180deg); */
+}
+
+.img_wrapper {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    flex: 1;
+    /* width: fit-content; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /*height: 484px;*/ /* dodane, aby zapobiec skakaniu elementów podczas przełączania stron */
+}
+
+img.ezt {
+    max-width: 100%;
+    height: auto;
+    /* max-height: 100%; */
+    display: block;
+    align-self: center;
+}
+
+img#break {
+    position: absolute;
+    max-width: 100%;
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+.change_page_buttons {
+    margin-top: auto;
+    padding-bottom: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.btn {
+    width: 80px;
+    height: 80px;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    border: 1.5px solid #333;
+    background: #141414;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.08s, background 0.12s, border-color 0.12s;
+    padding: 10px 6px;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+}
+.btn:hover { background: #1c1c1c; border-color: #555; }
+.btn:active { transform: scale(0.94); background: #111; }
+
+.btn.active-white {
+    border-color: #ffffff;
+    background: #1a1a1a;
+}
+
+.btn-label {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: #888;
+    text-align: center;
+    line-height: 1.3;
+}
+
+
+.corner-mark {
+    position: absolute;
+    top: 0; left: 0;
+    width: 14px; 
+    height: 14px;
+    border-top: 1.5px solid #555;
+    border-left: 1.5px solid #555;
+    border-radius: 13px 0 0 0;
+}
+
+.indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    position: absolute;
+    top: 8px;
+    right: 9px;
+}
+
+.doors {
+    position: absolute;
+    width: 5.6%;
+    height: 32.4%;
+    /* background-color: red; */
+    border-radius: 5%;
+    /* border: 3px solid white; */
+    /* box-sizing: border-box; */
+    display: flex;
+    box-sizing: border-box;
+}
+
+.front_doors {
+    top: 59.5%;
+    left: 31.4%;
+}
+
+.rear_doors {
+    top: 59.5%;
+    left: 62.95%;
+}
+
+.door {
+    width: 50%;
+    height: 100%;
+    position: relative;
+}
+
+.door > .window {
+    position: absolute;
+    top: 8%;
+    left: 13%;
+    width: 78%;
+    height: 53%;
+    border: 2px solid none;
+    border-radius: 10%;
+}
+
+.door > .door_handle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border: 2px solid none;
+    border-radius: 100%;
+}
+
+.door_left_handle {
+    top: 70%;
+    left: 10%;
+}
+
+.door_right_handle {
+    top: 70%;
+    left: 60%;
+}
+
+.door_space {
+    width: 3px;
+    height: 100%;
+    background-color: none;
+}
+
+.page_cruise_control > .desc_box {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+}
+
+.target_speed {
+    top: 50%;
+    left: 20%;
+}
+
+.chart {
+    top: 30%;
+    left: 80%;
+}
+
+.force {
+    top: 75%;
+    left: 80%;
+}
+
+.page_cruise_control > .desc_box > .box {
+    /* width: 170px;
+    height: 200px; */
+    border-radius: 20px;
+    /* border: 2px solid #00bbd4a8; */
+    box-shadow: 0 0 10px 0.2px #00bcd4;
+    padding: 20px;
+}
+
+.page_cruise_control > .desc_box > .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.page_cruise_control > .desc_box > .box > .desc {
+    font-size: 16px;
+}
+
+.page_cruise_control > .desc_box > .box > .speed {
+    font-size: 84px;
+    font-weight: bold;
+}
+
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* padding: 20px; */
+    /* background: #05070a; */
+    border-radius: 4px;
+}
+
+.bars_wrapper {
+    display: flex;
+    align-items: flex-end;
+    height: 80px;
+}
+
+.bar {
+    width: 6px;
+    border: 1px solid;
+    border-color: #2a2d1f; 
+    margin-left: 2px;
+    margin-right: 2px;
+    background: rgba(42, 45, 31, 0.2);
+    transition: all 0.3s ease;
+}
+
+.bar.activeGreen {
+    border-color: #64e664;
+    background: rgba(100, 230, 100, 0.2);
+    box-shadow: 0 0 10px rgba(100, 230, 100, 0.4);
+}
+
+.bar.activeRed {
+    border-color: #ff3333;
+    background: rgba(255, 51, 51, 0.2);
+    box-shadow: 0 0 10px rgba(255, 51, 51, 0.4);
+}
+
+.bottom-line {
+    width: 100%;
+    height: 10px;
+    margin-top: 8px;
+    border: 2px solid #2a2d1f;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    /* transition: all 0.015s ease; */
+}
+
+.line-segment {
+    height: 100%;
+}
+
+.line-green {
+    width: 0%; 
+    height: 100%;
+    background-color: transparent;
+    /* transition: all 0.3s ease; */
+}
+
+.power-value {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 5px;
+    color: #2a2d1f;
+    transition: color 0.3s ease;
+}
+
+.power-value {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 5px;
+    color: #2a2d1f;
+    transition: color 0.3s ease;
+}
+
+.train-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    height: 100%;
+}
+
+img.lights_ezt {
+    display: block;
+    width: 100%;          /* Obrazek wypełnia kontener */
+    height: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.lights_switch {
+    width: 30%;
+    aspect-ratio: 1/1;
+    position: absolute;
+    top: 20%;
+    left: 5%;
+    z-index: 200;
+}
+
+#lightsSVG {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+#lightsMenuStatus {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: monospace;
+    font-size: 11px;
+    color: #6a6248;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Kontener na wszystkie światła, aby łatwo je było ukryć/pokazać */
+.train-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.cab-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+
+.light-beam {
+    position: absolute;
+    /* GŁÓWNY BEAM: Używamy zmiennej --light-rgb w gradiencie */
+    background: radial-gradient(
+        ellipse at top center, 
+        rgba(var(--light-rgb, var(--default-light-rgb)), 0.4) 0%, 
+        rgba(var(--light-rgb, var(--default-light-rgb)), 0.1) 40%, 
+        transparent 80%
+    );
+    filter: blur(2px);
+    /* Upewnij się, że przejścia kolorów są płynne (opcjonalne) */
+    transition: background 0.3s ease;
+}
+
+/* .light-beam {
+    position: absolute;
+    background: radial-gradient(
+        ellipse at top center, 
+        rgba(255, 150, 150, 0.4) 0%, 
+        rgba(255, 150, 150, 0.1) 40%, 
+        transparent 80%
+    );
+    filter: blur(2px);
+} */
+
+
+/* Górny reflektor (trzecie światło) */
+.light-top {
+    top: 35.7%;
+    left: 21.8%;
+    width: 8%;
+    height: 25%;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    transform-origin: top center;
+    transform: rotate(55deg);
+}
+
+/* Lewy reflektor */
+.light-left {
+    top: 77%;
+    left: 10.9%;
+    width: 15%;
+    height: 40%;
+    clip-path: polygon(47% -10%, 50% 100%, 100% 100%);
+    transform-origin: top center;
+    transform: rotate(60deg);
+}
+
+/* Prawy reflektor */
+.light-right {
+    top: 71.5%;
+    left: 6.5%;
+    width: 15%;
+    height: 35%;
+    clip-path: polygon(50% -10%, 30% 180%, 100% 150%);
+    transform-origin: top center;
+    transform: rotate(65deg);
+}
+
+/* Opcjonalnie: efekt "żarówki" (jasny punkt w miejscu klosza) */
+.light-beam::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    
+    /* ŻARÓWKA: Zmieniamy na pełny kolor (albo biały, jeśli wolisz) */
+    background: rgb(var(--light-rgb, 255, 255, 255));
+    
+    /* BLASK ŻARÓWKI: Używamy zmiennej, żeby blask miał kolor światła */
+    box-shadow: 0 0 15px 5px rgba(var(--light-rgb, var(--default-light-rgb)), 0.8);
+    
+    /* Upewnij się, że przejścia kolorów są płynne (opcjonalne) */
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.light-beam-passenger-cab {
+    position: absolute;
+    background: radial-gradient(
+        ellipse at top center, 
+        rgba(255, 255, 255, 0.603) 0%, 
+        rgba(255, 255, 255, 0.1) 40%, 
+        transparent 70%
+    );
+    filter: blur(2px);
+    /* Upewnij się, że przejścia kolorów są płynne (opcjonalne) */
+    transition: background 0.3s ease;
+}
+
+.light-beam-passenger-cab::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgb(255, 255, 255);
+    box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.light-passenger-cab {
+    width: 8%;
+    height: 25%;
+    clip-path: polygon(0% 0%, 0% 100%, 100% 100%, 100% 0);
+    transform-origin: top center;
+    transform: rotate(0deg);
+}
+
+.page_info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    height: calc(100vh - 130px);
+}
+
+.info_left_panel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.train_direction {
+    display: flex;
+    flex-direction: column;
+}
+
+.train_direction_up { transform: rotate(0deg); }
+.train_direction_down { transform: rotate(180deg); }
+
+.charts {
+    display: flex;
+    align-items: flex-start;
+    margin-left: 20px;
+    margin-right: 40px;
+}
+
+.chart-column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.pc_chart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* border: 2px solid gray; */
+    border-radius: 5px;
+    background-color: #222;
+    width: auto;
+    padding: 0;
+}
+
+.chart_inner_container {
+    position: relative;
+    width: 70px;
+    height: 250px;
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.chart_fill {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background-color: #e4b34b;
+}
+
+.chart_fill_up {
+    bottom: 50%;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+
+.chart_fill_down {
+    top: 50%;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.labels {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    height: 250px;
+    margin-left: 10px;
+}
+
+div.values {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: bold;
+    color: #e4b34b;
+    padding-top: 15px;
+}
+
+.icons {
+    display: flex;
+    margin-bottom: 40px;
+}
+
+.info_icon {
+    margin: 5px;
+    padding: 5px;
+    border: 2px solid #222;
+    border-radius: 14px;
+    font-size: 48px;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #222;
+    box-sizing: border-box;
+}
+
+.info_right_panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.gauge-bezel {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 42% 36%, #3e3e3e, #1c1c1c 50%, #0e0e0e);
+    box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.05),
+        inset 0 -5px 12px rgba(0, 0, 0, 0.85),
+        0 0 0 4px #0e0e0e,
+        0 0 0 9px #2a2a2a,
+        0 0 0 13px #0e0e0e,
+        0 10px 50px rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

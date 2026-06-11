@@ -1,0 +1,24 @@
+Hamulec bezpieczeństwa - 1
+Jazda do przodu i tyłu - 1
+Bateria		       - 2
+Zadajnik jazdy         - 2
+H. sprężynowy	       - 2
+Odluźniacz hamulca     - 1
+Włączenie tempomatu    - 1
+Przyciski tempomatu    - 10
+Czuwak                 - 1
+Aktywacja kabiny       - 1
+Przyciemnianie świateł - 1
+Wyłącznik szybki       - 1
+Światła                - 1
+Wycieraczki	       - 1
+Spryskiwacz            - 1
+Piasecznica            - 1
+Oświetlenie pulpitu    - 1
+Gwizdawka	       - 1
+Syreny		       - 2
+Przełącznik drzwi      - 2
+ZEW1                   - 1
+ZEW3                   - 1
+Kanał w górę, dół      - 2
+Wyłącznik/włącznik     - 2
