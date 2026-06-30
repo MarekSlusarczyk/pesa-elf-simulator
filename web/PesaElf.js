@@ -40,6 +40,21 @@ class PesaElf {
         toggleIcon('battery', false);
     };
 
+    caShpActive() {
+        this.ca_shp = true;
+        info_caShp();
+    }
+
+    caShpConfirmed() {
+        this.ca_shp = false;
+        info_caShpConfirmed(false);
+    }
+
+    caShpTrainStopped() {
+        this.ca_shp = true;
+        info_caShpConfirmed(true);
+    }
+
     hsbcButtonClosed() {
         this.hsbcClosed = true;
         toggleIcon('power', true);

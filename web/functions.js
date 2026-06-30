@@ -498,6 +498,9 @@ function checkAndApplyGlobalBlock(currentDoor) {
     }
 }
 
+
+///////////////////////////// to będzie obsługiwane w pythonie (przy odczycie prędkości)
+
 let speedMonitor = null;
 
 speedMonitor = setInterval(() => {
@@ -505,6 +508,7 @@ speedMonitor = setInterval(() => {
     console.log('speed monitor')
 }, 1000);
 
+/////////////////////////////
 
 const iconsData = {
     'battery': '#0fb400',
@@ -541,6 +545,15 @@ toggleIcon('windshield_washer', false)
 toggleIcon('interior_lighting', false)
 toggleIcon('cabin_light', false)
 toggleIcon('microphone', false)
+
+function getIconStatus(icon) {
+    let element = document.querySelector(`[data-icon="${icon}"]`);
+    let elementColor = element.style.color;
+    if (elementColor == iconsData[icon]) {
+        return true;
+    }
+    return false;
+}
 
 /**
  * Ustawia wartość wskazówki manometru

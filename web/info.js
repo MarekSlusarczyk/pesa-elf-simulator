@@ -37,3 +37,18 @@ function info_setTrainAmperage() {
     amperage_value1.textContent = Math.round(amperage / 2) + ' A';
     amperage_value2.textContent = Math.round(amperage / 2) + ' A';
 }
+
+
+let caShp_interval = '';
+
+function info_caShp() {
+    caShp_interval = setInterval(() => {
+        toggleIcon('ca', !getIconStatus('ca'))
+        // console.log(caShp_interval)
+    }, 250);
+}
+
+function info_caShpConfirmed(confirmed) {
+    clearInterval(caShp_interval);
+    toggleIcon('ca', confirmed);
+}
