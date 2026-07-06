@@ -23,12 +23,13 @@ function info_setTrainAmperage() {
     const amperage_value1 = document.querySelector('#amperage_value_1');
     const amperage_value2 = document.querySelector('#amperage_value_2');
     const amperage = elf.getTrainAmperage();
+    const chartHeight = Math.round((amperage / 600) * 100) / 2;
     if (amperage > 0) {
-        amperageUpChart.style.height = `${amperage / 2}%`;
+        amperageUpChart.style.height = `${chartHeight}%`;
         amperageDownChart.style.height = `0%`;
     } else if (amperage < 0) {
         amperageUpChart.style.height = `0%`;
-        amperageDownChart.style.height = `${Math.abs(amperage) / 2}%`;
+        amperageDownChart.style.height = `${Math.abs(chartHeight)}%`;
     } else {
         amperageUpChart.style.height = '0%';
         amperageDownChart.style.height = '0%';

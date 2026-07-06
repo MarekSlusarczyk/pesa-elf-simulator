@@ -284,7 +284,26 @@
                 //     setSpeed(angleToSpeed(angle));
                 // });
 
-                setSpeed(100); 
+                // setSpeed(100); 
+
+
+                const ws = new WebSocket("ws://192.168.1.167:8765");
+
+                ws.onopen = function() {
+                    console.log("Połączono z serwerem WebSocket");
+                };
+
+                ws.onmessage = function(event) {
+                    const data = JSON.parse(event.data);
+
+                    if(!isNaN(data.predkosc)) {
+                        setSpeed(data.predkosc)
+                    }
+                };
+
+                ws.onerror = function(error) {
+                    console.error("Błąd WebSocket: ", error);
+                };
             })();
         </script>
 

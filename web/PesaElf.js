@@ -50,6 +50,10 @@ class PesaElf {
         info_caShpConfirmed(false);
     }
 
+    getCaShpStatus() {
+        return this.ca_shp;
+    }
+
     caShpTrainStopped() {
         this.ca_shp = true;
         info_caShpConfirmed(true);
@@ -67,7 +71,7 @@ class PesaElf {
 
     setTrainSpeed(speed) {
         this.trainSpeed = speed;
-        setSpeed(this.trainSpeed);
+        // setSpeed(this.trainSpeed);
     };
 
     getTrainSpeed() {

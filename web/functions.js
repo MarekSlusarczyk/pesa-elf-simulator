@@ -501,12 +501,12 @@ function checkAndApplyGlobalBlock(currentDoor) {
 
 ///////////////////////////// to będzie obsługiwane w pythonie (przy odczycie prędkości)
 
-let speedMonitor = null;
+// let speedMonitor = null;
 
-speedMonitor = setInterval(() => {
-    elf.isTrainStopped();
-    console.log('speed monitor')
-}, 1000);
+// speedMonitor = setInterval(() => {
+//     elf.isTrainStopped();
+//     console.log('speed monitor')
+// }, 1000);
 
 /////////////////////////////
 

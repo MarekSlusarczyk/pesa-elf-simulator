@@ -1,4 +1,4 @@
-let cruiseControlPowerInterval = null;
+// let cruiseControlPowerInterval = null;
 cruiseControl_pageToggle(false);
 
 function cruiseControl_pageToggle() {
@@ -36,7 +36,7 @@ function cruiseControl_pageToggle() {
         });
 
         cruiseControl_setPower(0);
-        clearInterval(cruiseControlPowerInterval);
+        // clearInterval(cruiseControlPowerInterval);
     } else {
         train_img.setAttribute('src', './img/cruise_control_blue.png');
         train_img.style.opacity = '1.0';
@@ -58,9 +58,9 @@ function cruiseControl_pageToggle() {
             element.style.background = '#00bcd4';
         });
 
-        cruiseControlPowerInterval = setInterval(() => {
-            cruiseControl_setPower(elf.getTrainSetPower());
-        }, 500);
+        // cruiseControlPowerInterval = setInterval(() => {
+        //     cruiseControl_setPower(elf.getTrainSetPower());
+        // }, 500);
     }
 }
 
